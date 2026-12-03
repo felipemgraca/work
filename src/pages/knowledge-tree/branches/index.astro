@@ -136,7 +136,10 @@ const payload = JSON.stringify({ nodes, links: graph.links });
       labels.attr('opacity', (d: any) => (hl ? (hl.has(d.id) ? 1 : f * 0.12) : f));
       // Keep labels a constant size on screen, so zooming in spreads them apart instead of enlarging them.
       if (node) node.select('circle').attr('r', rr);
-      labels.attr('font-size', 9 / zk)
+      labels.attr('font-size', 9 / zk);
+      // Absolute dy (not em): some browsers (Safari) don't re-resolve em offsets when font-size changes.
+      labels.selectAll('tspan').attr('dy', (_: any, i: number) => (i === 0 ? 0 : 10.4 / zk));
+      labels
         .attr('transform', (d: any) => `translate(${d.x + (d.lx || 0) / zk},${d.y + (d.ly ?? 12) / zk})`);
     }
     function applyStyle() {
@@ -200,7 +203,7 @@ const payload = JSON.stringify({ nodes, links: graph.links });
       labels.each(function (d: any) {
         const t = select(this as SVGTextElement);
         t.selectAll('tspan').remove();
-        wrap(d.title, 34).forEach((line, i) => t.append('tspan').attr('x', 0).attr('dy', i === 0 ? '0' : '1.15em').text(line));
+        wrap(d.title, 34).forEach((line, i) => t.append('tspan').attr('x', 0).attr('dy', i === 0 ? 0 : 10.4 / zk).text(line));
       });
 
       sim.nodes(nodes);
