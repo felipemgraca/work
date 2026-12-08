@@ -190,7 +190,7 @@ const nodes = [...nodeIds].map((id) => {
 });
 
 // Resume / profile come from one note
-const resumeFile = path.join(VAULT, '03 - Roots/Field Notes/2026-11-02 - my professional experiences.md');
+const resumeFile = path.join(VAULT, '03 - Roots/Areas/Career/Professional Experiences.md');
 const { content: resumeRaw } = matter(fs.readFileSync(resumeFile, 'utf8'));
 const cut = resumeRaw.split(/\n---\n/)[0]; // drop everything below the first separator (additional experiences etc.)
 const headline = (cut.match(/^\*\*(.+)\*\*\s*$/m) || [])[1] || '';
