@@ -21,12 +21,12 @@
   "links": [
     {
       "href": "/hobbies/",
-      "label": "Personal Dashboards",
+      "label": "Dashboards",
       "section": "hobbies"
     },
     {
       "href": "/my-story/",
-      "label": "My Story",
+      "label": "Story",
       "section": "my-story"
     },
     {
