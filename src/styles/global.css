@@ -281,3 +281,5 @@ footer.site-footer { border-top: 1px solid var(--line); padding-block: 2rem; col
 .subscribe { margin-top: 3rem; text-align: center; }
 .subscribe p { color: var(--muted); margin: 0 0 1rem; }
 .subscribe iframe { display: block; border: 0; background: transparent; color-scheme: light; max-width: 100%; margin: 0 auto; }
+.subscribe--inline { margin: -1.75rem 0 1.5rem -12px; }
+.subscribe--inline iframe { margin: 0; }

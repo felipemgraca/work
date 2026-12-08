@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import TreeNav from '../../../components/TreeNav.astro';
+import Subscribe from '../../../components/Subscribe.astro';
 import { url, pathFor, writing, fmtDate } from '../../../lib';
 ---
 <Base title="Essays (Fruits)" section="knowledge">
@@ -9,6 +10,7 @@ import { url, pathFor, writing, fmtDate } from '../../../lib';
     <p class="eyebrow">Knowledge Tree</p>
     <h1 class="page-title">Essays (Fruits)</h1>
     <p class="page-lede">Essays published on my Substack.</p>
+    <Subscribe inline />
     <ul class="feed">
       {writing.map((w: any) => (
         <li class="feed-item">
