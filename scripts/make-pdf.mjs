@@ -2,10 +2,11 @@
 // Run: npm run pdf   (needs Google Chrome installed; CHROME_PATH overrides the location)
 import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PORT = 4399;
-const OUT = new URL('../public/Felipe-Graca-Resume.pdf', import.meta.url).pathname;
+const OUT = fileURLToPath(new URL('../public/Felipe-Graca-Resume.pdf', import.meta.url));
 
 if (!fs.existsSync(CHROME)) {
   console.error('Chrome not found. Set CHROME_PATH.');
